@@ -1,0 +1,112 @@
+{
+  "products": [
+    {
+      "id": 1,
+      "name": "スマートフォン X1",
+      "slug": "smartphone-x1",
+      "price": 89800,
+      "category": "Electronics",
+      "description": "最新技術を搭載した高性能スマートフォン。5G対応で超高速通信が可能。",
+      "features": [
+        "6.7インチ有機ELディスプレイ",
+        "トリプルカメラシステム",
+        "5G通信対応",
+        "ワイヤレス充電対応"
+      ],
+      "image": "/images/smartphone-x1.jpg",
+      "inStock": true,
+      "rating": 4.5,
+      "reviews": 128
+    },
+    {
+      "id": 2,
+      "name": "ノートパソコン Pro",
+      "slug": "laptop-pro",
+      "price": 198000,
+      "category": "Electronics",
+      "description": "プロフェッショナル向けの高性能ノートパソコン。クリエイティブ作業に最適。",
+      "features": [
+        "16インチ Retinaディスプレイ",
+        "M2 Pro チップ",
+        "32GB メモリ",
+        "1TB SSD"
+      ],
+      "image": "/images/laptop-pro.jpg",
+      "inStock": true,
+      "rating": 4.8,
+      "reviews": 89
+    },
+    {
+      "id": 3,
+      "name": "ワイヤレスイヤホン",
+      "slug": "wireless-earbuds",
+      "price": 24800,
+      "category": "Electronics",
+      "description": "ノイズキャンセリング機能付きの高音質ワイヤレスイヤホン。",
+      "features": [
+        "アクティブノイズキャンセリング",
+        "最大24時間の連続再生",
+        "IPX4 防水対応",
+        "ワイヤレス充電対応"
+      ],
+      "image": "/images/wireless-earbuds.jpg",
+      "inStock": true,
+      "rating": 4.3,
+      "reviews": 256
+    },
+    {
+      "id": 4,
+      "name": "スマートウォッチ",
+      "slug": "smart-watch",
+      "price": 45800,
+      "category": "Electronics",
+      "description": "健康管理とフィットネストラッキングに最適なスマートウォッチ。",
+      "features": [
+        "心拍数モニタリング",
+        "GPS内蔵",
+        "50m防水",
+        "7日間のバッテリー持続"
+      ],
+      "image": "/images/smart-watch.jpg",
+      "inStock": false,
+      "rating": 4.2,
+      "reviews": 173
+    },
+    {
+      "id": 5,
+      "name": "デザイナーTシャツ",
+      "slug": "designer-tshirt",
+      "price": 5800,
+      "category": "Clothing",
+      "description": "オーガニックコットン100%使用の高品質デザイナーTシャツ。",
+      "features": [
+        "オーガニックコットン100%",
+        "ユニセックスデザイン",
+        "限定プリント",
+        "サステナブル素材"
+      ],
+      "image": "/images/designer-tshirt.jpg",
+      "inStock": true,
+      "rating": 4.0,
+      "reviews": 45
+    },
+    {
+      "id": 6,
+      "name": "プログラミング入門書",
+      "slug": "programming-book",
+      "price": 3200,
+      "category": "Books",
+      "description": "初心者でもわかりやすいプログラミングの基礎を学べる入門書。",
+      "features": [
+        "初心者向け",
+        "実践的なサンプルコード",
+        "オンラインサポート",
+        "練習問題付き"
+      ],
+      "image": "/images/programming-book.jpg",
+      "inStock": true,
+      "rating": 4.7,
+      "reviews": 312
+    }
+  ]
+}

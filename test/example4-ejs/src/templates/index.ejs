@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <meta name="description" content="<%= description %>">
+    
+    <!-- インラインスタイル（SCSSから変換） -->
+    <style>
+        <%= inlineStyles %>
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="site-title"><%= config.siteName %></h1>
+            <nav class="main-nav">
+                <ul class="nav-list">
+                    <% navigation.forEach(function(item) { %>
+                        <li class="nav-item">
+                            <a href="<%= item.url %>" class="nav-link <%= item.active ? 'active' : '' %>">
+                                <%= item.name %>
+                            </a>
+                        </li>
+                    <% }); %>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <section class="hero">
+                <h1>EJSテンプレートの例</h1>
+                <p class="hero-description"><%= description %></p>
+                <div class="build-info">
+                    <span class="build-time">ビルド時間: <%= buildTime %></span>
+                    <span class="environment">環境: <%= environment %></span>
+                    <span class="version">バージョン: <%= config.version %></span>
+                </div>
+            </section>
+
+            <section class="features">
+                <h2>機能</h2>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h3>動的コンテンツ生成</h3>
+                        <p>EJSテンプレートを使って動的にHTMLを生成します</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>データバインディング</h3>
+                        <p>JavaScriptのデータをHTMLテンプレートに埋め込みます</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>条件分岐・繰り返し</h3>
+                        <p>テンプレート内で条件分岐や繰り返し処理が可能です</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="products">
+                <h2>製品一覧</h2>
+                <div class="product-grid">
+                    <% products.forEach(function(product) { %>
+                        <div class="product-card">
+                            <h3 class="product-name"><%= product.name %></h3>
+                            <p class="product-category">カテゴリ: <%= product.category %></p>
+                            <p class="product-price">価格: ¥<%= product.price.toLocaleString() %></p>
+                            <button class="btn btn-primary" onclick="viewProduct(<%= product.id %>)">
+                                詳細を見る
+                            </button>
+                        </div>
+                    <% }); %>
+                </div>
+            </section>
+
+            <!-- 条件分岐の例 -->
+            <% if (config.features.darkMode) { %>
+                <section class="dark-mode-info">
+                    <h2>ダークモード</h2>
+                    <p>ダークモード機能が有効です</p>
+                    <button class="btn btn-secondary" onclick="toggleDarkMode()">
+                        ダークモード切り替え
+                    </button>
+                </section>
+            <% } %>
+
+            <!-- 開発環境でのみ表示される情報 -->
+            <% if (environment === 'development') { %>
+                <section class="dev-info">
+                    <h2>開発情報</h2>
+                    <ul>
+                        <li>ビルド時間: <%= buildTime %></li>
+                        <li>環境: <%= environment %></li>
+                        <li>通知機能: <%= config.features.notifications ? '有効' : '無効' %></li>
+                    </ul>
+                </section>
+            <% } %>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>&copy; <%= new Date().getFullYear() %> <%= config.siteName %>. All rights reserved.</p>
+            <p>Generated with EJS Template Engine</p>
+        </div>
+    </footer>
+
+    <!-- インラインスクリプト（JavaScriptから変換） -->
+    <script>
+        <%= inlineScript %>
+        
+        // 製品詳細表示関数
+        function viewProduct(productId) {
+            console.log('製品ID ' + productId + ' の詳細を表示')
+            alert('製品ID ' + productId + ' の詳細ページに移動します')
+        }
+        
+        // ダークモード切り替え
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode')
+            console.log('ダークモードを切り替えました')
+        }
+        
+        // ページロード完了時の処理
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('EJSテンプレートページが読み込まれました')
+            console.log('製品数:', <%= products.length %>)
+            
+            <% if (config.features.notifications && environment === 'development') { %>
+                // 開発環境での通知
+                setTimeout(function() {
+                    alert('開発環境で実行中です')
+                }, 1000)
+            <% } %>
+        })
+    </script>
+</body>
+</html>

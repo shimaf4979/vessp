@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="robots" content="noindex, nofollow">
+    <title>Smithy Test</title>
+    <%_ if (STYLES_HREF) { _%><link rel="stylesheet" type="text/css" href="<%- STYLES_HREF %>?<%- new Date().getTime() %>"/><%_ } _%>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        padding: 8px;
+        background: #333;
+        color: #eee;
+      }
+      main {
+        display: flex;
+        flex-flow: row wrap;
+      }
+      h4 {
+        margin-top: 16px;
+      }
+      section {
+        flex: 0 0 calc(50% - 32px);
+        margin: 8px;
+      }
+      .well {
+        background: #999;
+        border-radius: 4px;
+        padding: 4px;
+        color: black;
+        position: relative;
+        min-height: 100px;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>src/index.ejs</h2>
+
+    <main>
+
+      <section>
+        <h4>0. Seed</h4>
+        <input id="seed" type="text"/>
+        <script type="text/javascript"><%- SEED_JS %></script>
+        <script type="text/javascript" src="<%- WIDGET_JS %>?<%- new Date().getTime() %>" defer></script>
+      </section>
+
+      <section>
+        <h4>1. SSI (should have header 1 & 2)</h4>
+        <div class="well">
+          <!--#include virtual="/static/header.html" -->
+        </div>
+      </section>
+      
+      <section>
+        <h4>2. Splash Styles (should have spinner)</h4>
+        <style><%- SPLASH_CSS %></style>
+        <div class="well">
+          <div id="splash">
+            <div id="splash-spinner"></div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h4>3. Bundle (should have App.jsx)</h4>
+        <div class="well">
+          <div id="virtual-body"></div>
+          <div id="splash">
+            <div id="splash-spinner"></div>
+          </div>
+          <script type="text/javascript" src="<%- BUNDLE_HREF %>?<%- new Date().getTime() %>" defer></script>
+        </div>
+      </section>
+
+      <section>
+        <h4>4. Widget SCSS</h4>
+        <div class="well">
+          <div id="widget">This should be green.</div>
+          <link rel="stylesheet" type="text/css" href="<%- WIDGET_CSS %>?<%- new Date().getTime() %>"/>
+        </div>
+      </section>
+
+      <section>
+        <h4>5. Copy Folder (should show flower)</h4>
+        <img src="/remote_img/flower.webp" width="160px">
+      </section>
+
+      <section>
+        <h4>6. Service Worker</h4>
+        <div class="well">
+          <div id="virtual-body-sw"></div>
+        </div>
+      </section>
+
+      <section>
+        <h4>7. Typescript Bundle</h4>
+        <div class="well">
+          <div id="ts-bundle"></div>
+          <script type="text/javascript" src="<%- TS_BUNDLE_HREF %>?<%- new Date().getTime() %>" defer></script>
+        </div>
+      </section>
+
+      <section>
+        <h4>8. Define check</h4>
+        <div class="well">
+          <script>
+            console.log('EJS head inject test: ', 'foo' == window.__headInjectFoo)
+          </script>
+          <div>EJS define test: foo == process.env.ejsFoo</div>
+          <div class="scss-define-test">SCSS define test: this should be purple</div>
+          <div class="scss-define-test2"/>
+        </div>
+      </section>
+
+      <section>
+        <h4>9. Direct Image</h4>
+        <div class="well">
+          <img src="/img2/direct.jpg" width="100%"/>
+        </div>
+      </section>
+
+      <section>
+        <h4>10. SSR (write output to dist)</h4>
+        <div class="well">
+          <!--#include virtual="/ssr/index.html" -->
+        </div>
+      </section>
+
+      <section>
+        <h4>11. SSR (no dist - just filemap)</h4>
+        <div class="well">
+          <iframe src="/ssr" style="width:100%;height:260px;border:none;"/>
+        </div>
+      </section>
+
+    </main>
+    
+  </body>
+</html>

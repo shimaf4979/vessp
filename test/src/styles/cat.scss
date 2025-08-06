@@ -1,0 +1,22 @@
+@use 'kazari/lib';
+
+.cat {
+  /* cat comment */
+  width: 100px;
+  height: 100px;
+  background: #9f9;
+  // background: red;
+  margin-left: 8px;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  display: grid;
+
+  &:hover {
+    filter: drop-shadow(2px 4px 6px black);
+    border-radius: 8px;
+    // background-image: url('./img/cssFlag.svg') !important;
+    background-image: url('./img/cssCat.png') !important;
+  }
+}

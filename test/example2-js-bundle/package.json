@@ -1,0 +1,12 @@
+{
+  "name": "smith-example2-js-bundle",
+  "version": "1.0.0",
+  "description": "Smith JavaScriptバンドリング例",
+  "scripts": {
+    "build": "node build.js",
+    "dev": "node build.js -dev"
+  },
+  "devDependencies": {
+    "@vessp/smith": "*"
+  }
+}

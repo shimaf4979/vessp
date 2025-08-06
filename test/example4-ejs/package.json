@@ -1,0 +1,12 @@
+{
+  "name": "smith-example4-ejs",
+  "version": "1.0.0",
+  "description": "Smith EJSテンプレート処理例",
+  "scripts": {
+    "build": "node build.js",
+    "dev": "node build.js -dev"
+  },
+  "devDependencies": {
+    "@vessp/smith": "*"
+  }
+}

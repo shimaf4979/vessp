@@ -1,0 +1,13 @@
+<div>header.html</div>
+<% const flag = true; %>
+<% if(flag) { %>
+<%- include('./header2.ejs') -%>
+<% } else { %>
+<div> <%= flag %> </div>
+<% } %>
+
+<% if(true) { %>
+  <header>true case</header>
+<% } else { %>
+  <header>false case</header>
+<% } %>

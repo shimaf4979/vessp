@@ -1,0 +1,12 @@
+{
+  "name": "smith-example1-basic",
+  "version": "1.0.0",
+  "description": "Smith基本的なファイルコピー例",
+  "scripts": {
+    "build": "node build.js",
+    "dev": "node build.js -dev"
+  },
+  "devDependencies": {
+    "@vessp/smith": "*"
+  }
+}

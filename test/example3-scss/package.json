@@ -1,0 +1,12 @@
+{
+  "name": "smith-example3-scss",
+  "version": "1.0.0",
+  "description": "Smith SCSS処理例",
+  "scripts": {
+    "build": "node build.js",
+    "dev": "node build.js -dev"
+  },
+  "devDependencies": {
+    "@vessp/smith": "*"
+  }
+}

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <meta name="description" content="<%= description %>">
+    
+    <style>
+        <%= commonStyles %>
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="site-title"><a href="/">My Website</a></h1>
+            <nav class="main-nav">
+                <ul class="nav-list">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/about.html" class="active">About</a></li>
+                    <li><a href="/products">Products</a></li>
+                    <li><a href="/contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <section class="page-header">
+                <h1>About Us</h1>
+                <p class="page-description"><%= description %></p>
+            </section>
+
+            <section class="company-info">
+                <h2>会社情報</h2>
+                <div class="company-details">
+                    <div class="company-card">
+                        <h3><%= company.name %></h3>
+                        <div class="company-stats">
+                            <div class="stat">
+                                <span class="stat-label">設立年</span>
+                                <span class="stat-value"><%= company.founded %></span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-label">従業員数</span>
+                                <span class="stat-value"><%= company.employees %>人</span>
+                            </div>
+                        </div>
+                        <p class="company-description"><%= company.description %></p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="team">
+                <h2>チームメンバー</h2>
+                <div class="team-grid">
+                    <% team.forEach(function(member, index) { %>
+                        <div class="team-member" data-member-id="<%= index %>">
+                            <div class="member-avatar">
+                                <img src="<%= member.image %>" alt="<%= member.name %>" 
+                                     onerror="this.src='/images/default-avatar.png'">
+                            </div>
+                            <div class="member-info">
+                                <h3 class="member-name"><%= member.name %></h3>
+                                <p class="member-role"><%= member.role %></p>
+                            </div>
+                        </div>
+                    <% }); %>
+                </div>
+            </section>
+
+            <section class="timeline">
+                <h2>会社の歩み</h2>
+                <div class="timeline-container">
+                    <div class="timeline-item">
+                        <div class="timeline-year"><%= company.founded %></div>
+                        <div class="timeline-content">
+                            <h3>会社設立</h3>
+                            <p><%= company.name %>を設立しました。</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year"><%= parseInt(company.founded) + 1 %></div>
+                        <div class="timeline-content">
+                            <h3>最初のプロダクト</h3>
+                            <p>初めてのWebアプリケーションをリリースしました。</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year"><%= parseInt(company.founded) + 3 %></div>
+                        <div class="timeline-content">
+                            <h3>チーム拡大</h3>
+                            <p>従業員数が<%= company.employees %>人に成長しました。</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="values">
+                <h2>私たちの価値観</h2>
+                <div class="values-grid">
+                    <div class="value-card">
+                        <div class="value-icon">🚀</div>
+                        <h3>革新</h3>
+                        <p>常に新しい技術とアプローチを追求します</p>
+                    </div>
+                    <div class="value-card">
+                        <div class="value-icon">🤝</div>
+                        <h3>協力</h3>
+                        <p>チームワークを大切にし、共に成長します</p>
+                    </div>
+                    <div class="value-card">
+                        <div class="value-icon">⭐</div>
+                        <h3>品質</h3>
+                        <p>高品質なプロダクトとサービスを提供します</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="contact-cta">
+                <h2>お問い合わせ</h2>
+                <p>私たちとお仕事をしませんか？お気軽にお問い合わせください。</p>
+                <div class="cta-buttons">
+                    <button class="btn btn-primary" onclick="showContact()">
+                        お問い合わせ
+                    </button>
+                    <button class="btn btn-secondary" onclick="downloadBrochure()">
+                        会社案内をダウンロード
+                    </button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>&copy; <%= new Date().getFullYear() %> <%= company.name %>. All rights reserved.</p>
+            <p>Build time: <%= buildTime %></p>
+        </div>
+    </footer>
+
+    <script>
+        // ページ固有のスクリプト
+        function showContact() {
+            alert('お問い合わせフォームを表示します')
+            console.log('お問い合わせが要求されました')
+        }
+        
+        function downloadBrochure() {
+            alert('会社案内のダウンロードを開始します')
+            console.log('パンフレットダウンロードが要求されました')
+        }
+        
+        // チームメンバーのクリックイベント
+        document.addEventListener('DOMContentLoaded', function() {
+            const teamMembers = document.querySelectorAll('.team-member')
+            teamMembers.forEach(function(member, index) {
+                member.addEventListener('click', function() {
+                    const memberName = member.querySelector('.member-name').textContent
+                    const memberRole = member.querySelector('.member-role').textContent
+                    alert(memberName + ' (' + memberRole + ') について詳しく表示します')
+                })
+            })
+            
+            console.log('About page loaded with <%= team.length %> team members')
+        })
+    </script>
+</body>
+</html>

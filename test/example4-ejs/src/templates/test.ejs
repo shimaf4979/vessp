@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>テンプレートテスト</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            max-width: 600px; 
+            margin: 0 auto; 
+            padding: 20px; 
+            background: #f5f5f5;
+        }
+        .container { 
+            background: white; 
+            padding: 30px; 
+            border-radius: 10px; 
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1); 
+        }
+        .message { 
+            background: #e3f2fd; 
+            padding: 15px; 
+            border-left: 4px solid #2196f3; 
+            margin: 20px 0; 
+        }
+        .items { 
+            background: #f3e5f5; 
+            padding: 15px; 
+            border-left: 4px solid #9c27b0; 
+            margin: 20px 0; 
+        }
+        .details { 
+            background: #e8f5e8; 
+            padding: 15px; 
+            border-left: 4px solid #4caf50; 
+            margin: 20px 0; 
+        }
+        ul { 
+            margin: 10px 0; 
+            padding-left: 20px; 
+        }
+        .back-link { 
+            display: inline-block; 
+            margin-top: 20px; 
+            padding: 8px 16px; 
+            background: #2196f3; 
+            color: white; 
+            text-decoration: none; 
+            border-radius: 4px; 
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>テンプレートテスト</h1>
+        <p>このページはEJSテンプレートのテスト用です。</p>
+        
+        <div class="message">
+            <h3>メッセージ</h3>
+            <p><strong><%= message %></strong></p>
+        </div>
+        
+        <div class="items">
+            <h3>アイテムリスト</h3>
+            <ul>
+                <% items.forEach(function(item, index) { %>
+                    <li>
+                        <%= index + 1 %>. <%= item %>
+                        <% if (index === 0) { %>
+                            <span style="color: #ff5722;">(最初のアイテム)</span>
+                        <% } %>
+                    </li>
+                <% }); %>
+            </ul>
+            <p>アイテム総数: <strong><%= items.length %>個</strong></p>
+        </div>
+        
+        <% if (showDetails) { %>
+            <div class="details">
+                <h3>詳細情報</h3>
+                <p>詳細表示が有効になっています。</p>
+                <ul>
+                    <li>現在時刻: <%= new Date().toLocaleString('ja-JP') %></li>
+                    <li>詳細フラグ: <%= showDetails %></li>
+                    <li>最後のアイテム: <%= items[items.length - 1] %></li>
+                </ul>
+            </div>
+        <% } else { %>
+            <div style="background: #fff3e0; padding: 15px; border-left: 4px solid #ff9800; margin: 20px 0;">
+                <p>詳細情報を表示するには <code>?details=true</code> を追加してください。</p>
+                <p><a href="?message=<%= encodeURIComponent(message) %>&details=true">詳細を表示</a></p>
+            </div>
+        <% } %>
+        
+        <div style="background: #fafafa; padding: 20px; border-radius: 5px; margin-top: 30px;">
+            <h3>使用例</h3>
+            <p>以下のようなURLでテストできます：</p>
+            <ul>
+                <li><code>/test-template?message=こんにちは</code></li>
+                <li><code>/test-template?message=テストメッセージ&details=true</code></li>
+                <li><code>/test-template?details=true</code></li>
+            </ul>
+        </div>
+        
+        <a href="/" class="back-link">← ホームに戻る</a>
+    </div>
+    
+    <script>
+        console.log('テンプレートテストページ:', {
+            message: '<%= message %>',
+            itemCount: <%= items.length %>,
+            showDetails: <%= showDetails %>
+        })
+    </script>
+</body>
+</html>

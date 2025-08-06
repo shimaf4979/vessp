@@ -1,0 +1,8 @@
+// Alias test for 'styles' folder
+@use 'styles/widget-import.scss' as *;
+
+#widget {
+  // background: red;
+  // background: green
+  @include bgGreen();
+}

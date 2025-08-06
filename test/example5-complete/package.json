@@ -1,0 +1,20 @@
+{
+  "name": "smith-complete-example",
+  "version": "1.0.0",
+  "description": "Smith ライブラリの完全な使用例 - 全機能を組み合わせた本格的なWebアプリケーション",
+  "scripts": {
+    "build": "node build.js",
+    "dev": "node build.js -dev",
+    "start": "npm run dev",
+    "production": "NODE_ENV=production node build.js"
+  },
+  "keywords": ["smith", "build-tool", "webpack-alternative", "bundler"],
+  "author": "Smith Example Team",
+  "license": "MIT",
+  "devDependencies": {
+    "@vessp/smith": "*"
+  },
+  "dependencies": {
+    "express": "^4.18.0"
+  }
+}

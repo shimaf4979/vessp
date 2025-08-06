@@ -1,0 +1,90 @@
+@use 'kazari/lib' as *;
+
+:global(.scss-define-test) {
+  background: __purp;
+  border: 1px solid yellow;
+}
+
+:global(.scss-define-test2) {
+  width: 200px;
+  height: 200px;
+  background-image: url('__image_host/200/200');
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+
+@font-face {
+  font-family: 'Tagesschrift';
+  src: url('./fonts/Tagesschrift-Regular.ttf') format('ttf');
+}
+
+.root {
+  font-family: Tagesschrift;
+
+  @include bgBlue;
+  // background: green;
+
+  opacity: 0;
+  transition: opacity 500ms ease-in-out;
+
+  &.show {
+    opacity: 1;
+  }
+}
+
+.cats {
+  display: flex;
+  flex-flow: row nowrap;
+  list-style: none;
+  margin-top: 16px;
+}
+
+table td {
+  padding: 4px;
+  border: 1px solid black;
+}
+
+.jsCat {
+  width: 40px;
+  height: 40px;
+}
+
+.cssCat {
+  width: 40px;
+  height: 40px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-image: url(./img/cssCat.png);
+}
+
+.cssCatAbsolute {
+  width: 40px;
+  height: 40px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  // background-image: url(https://picsum.photos/200/300);
+}
+
+.cssCatAbsolute2 {
+  width: 40px;
+  height: 40px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  // background-image: url(/some/random/absolute/image.webp);
+}
+
+.cssFlag {
+  width: 40px;
+  height: 40px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-image: url(./img/cssFlag.svg);
+}
+
+.cssFlagB64 {
+  width: 40px;
+  height: 40px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-image: url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cGF0aCBmaWxsPSIjZmZmIiBkPSJNNjQgNDk2YzAgOC44LTcuMjUgMTYtMTYgMTZIMTZjLTguNzUgMC0xNi03LjItMTYtMTZWMzJDMCAxNC4yNSAxNC4yNSAwIDMyIDBzMzIgMTQuMjUgMzIgMzJ2NDY0ek00NzYuMyAwYy02LjM2NSAwLTEzLjAxIDEuMzUtMTkuMzQgNC4yMzMtNDUuNjkgMjAuODYtNzkuNTYgMjcuOTQtMTA3LjggMjcuOTQtNTkuOTYgMC05NC44MS0zMS44Ni0xNjMuOS0zMS44N0MxNjAuOS4zMDYgMTMxLjYgNC44NjcgOTYgMTUuNzV2MzUwLjVjMzItOS45ODQgNTkuODctMTQuMSA4NC44NS0xNC4xIDczLjYzIDAgMTI0LjkgMzEuNzggMTk4LjYgMzEuNzggMzEuOTEgMCA2OC4wMi01Ljk3MSAxMTEuMS0yMy4wOUM1MDQuMSAzNTUuOSA1MTIgMzQ0LjQgNTEyIDMzMi4xVjMwLjczQzUxMiAxMS4xIDQ5NS4zIDAgNDc2LjMgMHoiLz48L3N2Zz4=);
+}

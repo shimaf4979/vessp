@@ -1,0 +1,9 @@
+{
+  "appName": "My App",
+  "version": "1.0.0",
+  "apiUrl": "https://api.example.com",
+  "features": {
+    "authentication": true,
+    "notifications": false
+  }
+}

@@ -1,0 +1,246 @@
+// メインのSCSSファイル
+// 全体的なスタイルとレイアウトを定義
+
+// SCSS変数の定義
+$primary-color: #007bff;
+$secondary-color: #6c757d;
+$success-color: #28a745;
+$warning-color: #ffc107;
+$danger-color: #dc3545;
+
+// カラーパレット
+$colors: (
+  primary: $primary-color,
+  secondary: $secondary-color,
+  success: $success-color,
+  warning: $warning-color,
+  danger: $danger-color
+);
+
+// ブレイクポイント
+$breakpoints: (
+  sm: 576px,
+  md: 768px,
+  lg: 992px,
+  xl: 1200px
+);
+
+// フォント設定
+$font-family-base: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+$font-size-base: 16px;
+$line-height-base: 1.6;
+
+// スペーシング
+$spacer: 1rem;
+$spacers: (
+  0: 0,
+  1: $spacer * 0.25,
+  2: $spacer * 0.5,
+  3: $spacer,
+  4: $spacer * 1.5,
+  5: $spacer * 3
+);
+
+// Mixinの定義
+@mixin button-variant($background, $color: white) {
+  background-color: $background;
+  color: $color;
+  border: 1px solid $background;
+  
+  &:hover {
+    background-color: darken($background, 10%);
+    border-color: darken($background, 15%);
+  }
+  
+  &:focus {
+    box-shadow: 0 0 0 0.2rem rgba($background, 0.25);
+  }
+  
+  &:disabled {
+    background-color: lighten($background, 20%);
+    border-color: lighten($background, 20%);
+    opacity: 0.6;
+  }
+}
+
+// レスポンシブ用のMixin
+@mixin media-breakpoint-up($name) {
+  @media (min-width: map-get($breakpoints, $name)) {
+    @content;
+  }
+}
+
+// 基本スタイル
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: $font-family-base;
+  font-size: $font-size-base;
+  line-height: $line-height-base;
+  color: #212529;
+  background-color: #ffffff;
+  margin: 0;
+  padding: 0;
+  
+  // スムーズスクロール
+  scroll-behavior: smooth;
+}
+
+// コンテナ
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 15px;
+  
+  // レスポンシブ対応
+  @include media-breakpoint-up(sm) {
+    max-width: 540px;
+  }
+  
+  @include media-breakpoint-up(md) {
+    max-width: 720px;
+  }
+  
+  @include media-breakpoint-up(lg) {
+    max-width: 960px;
+  }
+  
+  @include media-breakpoint-up(xl) {
+    max-width: 1140px;
+  }
+}
+
+// グリッドシステム
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0 -15px;
+}
+
+.col {
+  flex: 1;
+  padding: 0 15px;
+}
+
+// レスポンシブカラム
+@for $i from 1 through 12 {
+  .col-#{$i} {
+    flex: 0 0 percentage($i / 12);
+    max-width: percentage($i / 12);
+    padding: 0 15px;
+  }
+}
+
+// ボタンスタイル
+.btn {
+  display: inline-block;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: center;
+  text-decoration: none;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  
+  // ボタンバリエーション
+  @each $name, $color in $colors {
+    &.btn-#{$name} {
+      @include button-variant($color);
+    }
+  }
+  
+  // サイズバリエーション
+  &.btn-sm {
+    padding: 4px 8px;
+    font-size: 12px;
+  }
+  
+  &.btn-lg {
+    padding: 12px 24px;
+    font-size: 16px;
+  }
+  
+  // ブロック要素
+  &.btn-block {
+    display: block;
+    width: 100%;
+  }
+}
+
+// カードコンポーネント
+.card {
+  background-color: white;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  
+  .card-header {
+    padding: 15px 20px;
+    background-color: #f8f9fa;
+    border-bottom: 1px solid #dee2e6;
+    font-weight: 600;
+  }
+  
+  .card-body {
+    padding: 20px;
+  }
+  
+  .card-footer {
+    padding: 15px 20px;
+    background-color: #f8f9fa;
+    border-top: 1px solid #dee2e6;
+  }
+}
+
+// ユーティリティクラス
+// マージン/パディング
+@each $prop, $abbrev in (margin: m, padding: p) {
+  @each $size, $length in $spacers {
+    .#{$abbrev}-#{$size} { #{$prop}: $length !important; }
+    .#{$abbrev}t-#{$size} { #{$prop}-top: $length !important; }
+    .#{$abbrev}r-#{$size} { #{$prop}-right: $length !important; }
+    .#{$abbrev}b-#{$size} { #{$prop}-bottom: $length !important; }
+    .#{$abbrev}l-#{$size} { #{$prop}-left: $length !important; }
+    .#{$abbrev}x-#{$size} { 
+      #{$prop}-left: $length !important;
+      #{$prop}-right: $length !important;
+    }
+    .#{$abbrev}y-#{$size} { 
+      #{$prop}-top: $length !important;
+      #{$prop}-bottom: $length !important;
+    }
+  }
+}
+
+// テキストユーティリティ
+.text-left { text-align: left !important; }
+.text-center { text-align: center !important; }
+.text-right { text-align: right !important; }
+
+@each $name, $color in $colors {
+  .text-#{$name} { color: $color !important; }
+  .bg-#{$name} { background-color: $color !important; }
+}
+
+// 表示/非表示
+.d-none { display: none !important; }
+.d-block { display: block !important; }
+.d-inline { display: inline !important; }
+.d-inline-block { display: inline-block !important; }
+.d-flex { display: flex !important; }
+
+// フレックスユーティリティ
+.justify-content-start { justify-content: flex-start !important; }
+.justify-content-center { justify-content: center !important; }
+.justify-content-end { justify-content: flex-end !important; }
+.justify-content-between { justify-content: space-between !important; }
+
+.align-items-start { align-items: flex-start !important; }
+.align-items-center { align-items: center !important; }
+.align-items-end { align-items: flex-end !important; }
